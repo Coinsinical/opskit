@@ -1,0 +1,25 @@
+[Unit]
+Description=The NGINX HTTP and reverse proxy server
+Documentation=http://nginx.org/en/docs/
+After=network.target remote-fs.target nss-lookup.target
+Wants=network-online.target
+
+[Service]
+Type=forking
+PIDFile=/run/nginx.pid
+ExecStartPre=/usr/local/nginx/sbin/nginx -t -q -c /etc/nginx/nginx.conf
+ExecStart=/usr/local/nginx/sbin/nginx -c /etc/nginx/nginx.conf
+ExecReload=/usr/local/nginx/sbin/nginx -s reload
+ExecStop=/bin/kill -s QUIT $MAINPID
+
+KillMode=mixed
+TimeoutStopSec=5
+
+Restart=on-failure
+StartLimitIntervalSec=30
+StartLimitBurst=5
+
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

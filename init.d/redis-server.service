@@ -1,0 +1,25 @@
+[Unit]
+Description=Redis In-Memory Data Store
+After=network.target
+
+[Service]
+Type=simple
+PIDFile=/run/redis/redis.pid
+
+User=redis
+Group=redis
+
+Environment=statedir=/run/redis
+PermissionsStartOnly=true
+ExecStartPre=/bin/mkdir -p ${statedir}
+ExecStartPre=/bin/chown -R redis:redis ${statedir}
+ExecStart=/usr/local/bin/redis-server /etc/redis/redis.conf
+ExecStop=/usr/local/bin/redis-cli shutdown
+Restart=always
+LimitNOFILE=65535
+
+# PrivateTmp=true       
+# ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

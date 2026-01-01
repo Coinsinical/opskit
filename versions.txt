@@ -1,0 +1,38 @@
+# software version
+# Web Server
+nginx_ver=1.28.0
+
+# Database
+mysql82_ver=8.2.0
+mysql80_ver=8.0.36
+
+# Redis
+redis72_ver=7.2.3
+
+# PHP
+php53_ver=5.3.29
+php54_ver=5.4.45
+php55_ver=5.5.38
+php56_ver=5.6.40
+php70_ver=7.0.33
+php71_ver=7.1.33
+php72_ver=7.2.34
+php73_ver=7.3.33
+php74_ver=7.4.33
+php80_ver=8.0.30
+php81_ver=8.1.33
+php82_ver=8.2.29
+php83_ver=8.3.24
+php84_ver=8.4.11
+
+# jemalloc
+jemalloc_ver=5.3.0
+
+# openssl
+quictls_ver=3.3.0
+
+# pcre2
+pcre2_ver=10.47
+
+# boost
+boost_ver=1.77.0
